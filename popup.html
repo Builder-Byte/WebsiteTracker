@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <h1>Browse Tracker</h1>
+      </div>
+      <button id="dashboardBtn" class="icon-btn" title="Open Dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Current Session -->
+    <div class="card current-session" id="currentSession">
+      <div class="card-label">Currently Browsing</div>
+      <div class="session-info">
+        <div class="favicon-wrapper">
+          <img id="currentFavicon" class="favicon" src="" alt="">
+          <div class="pulse-dot"></div>
+        </div>
+        <div class="session-details">
+          <div id="currentDomain" class="domain-name">—</div>
+          <div id="currentElapsed" class="elapsed-time">0s</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Today's Summary -->
+    <div class="card">
+      <div class="card-label">Today's Summary</div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-value" id="totalTime">0m</div>
+          <div class="stat-label">Time Tracked</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="totalVisits">0</div>
+          <div class="stat-label">Page Visits</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="totalSites">0</div>
+          <div class="stat-label">Sites</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Sites -->
+    <div class="card">
+      <div class="card-label">Top Sites Today</div>
+      <div id="topSites" class="top-sites">
+        <div class="empty-state">No browsing data yet</div>
+      </div>
+    </div>
+
+    <!-- Hourly Chart -->
+    <div class="card">
+      <div class="card-label">Browsing by Hour</div>
+      <div id="hourlyChart" class="hourly-chart"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

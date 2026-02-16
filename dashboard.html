@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Tracker — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Browse Tracker</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="overview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Overview
+        </button>
+        <button class="nav-item" data-view="sites">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          All Sites
+        </button>
+        <button class="nav-item" data-view="timeline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Timeline
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div class="date-range">
+          <button class="range-btn active" data-range="today">Today</button>
+          <button class="range-btn" data-range="week">This Week</button>
+          <button class="range-btn" data-range="month">This Month</button>
+          <button class="range-btn" data-range="all">All Time</button>
+        </div>
+      </div>
+
+      <!-- Overview View -->
+      <div id="view-overview" class="view active">
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-icon purple">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="summary-value" id="summaryTime">0m</div>
+              <div class="summary-label">Total Time</div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-icon blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <div class="summary-value" id="summaryVisits">0</div>
+              <div class="summary-label">Page Visits</div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <div class="summary-value" id="summarySites">0</div>
+              <div class="summary-label">Unique Sites</div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-icon orange">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <div class="summary-value" id="summaryAvg">0m</div>
+              <div class="summary-label">Avg / Day</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <div class="chart-card wide">
+            <h3>Daily Activity</h3>
+            <div id="dailyChart" class="daily-chart"></div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Top Sites</h3>
+            <div id="topSitesList" class="top-sites-list"></div>
+          </div>
+          <div class="chart-card">
+            <h3>Hourly Breakdown</h3>
+            <div id="hourlyBreakdown" class="hourly-breakdown"></div>
+          </div>
+        </div>
+
+        <!-- Category Donut -->
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Time Distribution</h3>
+            <div id="donutChart" class="donut-chart-container"></div>
+          </div>
+          <div class="chart-card">
+            <h3>Recent Visits</h3>
+            <div id="recentVisits" class="recent-visits-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sites View -->
+      <div id="view-sites" class="view">
+        <div class="chart-card full-width">
+          <div class="sites-header">
+            <h3>All Visited Sites</h3>
+            <input type="text" id="siteSearch" class="site-search" placeholder="Search sites...">
+          </div>
+          <div id="allSitesTable" class="all-sites-table"></div>
+        </div>
+      </div>
+
+      <!-- Timeline View -->
+      <div id="view-timeline" class="view">
+        <div class="chart-card full-width">
+          <h3>Browsing Timeline</h3>
+          <div id="timelineContent" class="timeline-content"></div>
+        </div>
+      </div>
+
+      <!-- Settings View -->
+      <div id="view-settings" class="view">
+        <div class="chart-card full-width">
+          <h3>Data Management</h3>
+          <div class="settings-section">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Export Data</div>
+                <div class="setting-desc">Download all browsing data as a JSON file for backup.</div>
+              </div>
+              <button id="exportBtn" class="btn btn-primary">Export</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Import Data</div>
+                <div class="setting-desc">Restore browsing data from a previously exported JSON file.</div>
+              </div>
+              <label class="btn btn-secondary">
+                Import
+                <input type="file" id="importInput" accept=".json" hidden>
+              </label>
+            </div>
+            <div class="setting-row danger">
+              <div>
+                <div class="setting-title">Clear All Data</div>
+                <div class="setting-desc">Permanently delete all stored browsing data. This cannot be undone.</div>
+              </div>
+              <button id="clearBtn" class="btn btn-danger">Clear All</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart-card full-width">
+          <h3>About</h3>
+          <div class="settings-section">
+            <p class="about-text">
+              <strong>Browse Tracker v1.0</strong><br>
+              Tracks your browsing patterns locally on your device. No data is ever sent to external servers.
+              All information stays in your browser's IndexedDB storage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
