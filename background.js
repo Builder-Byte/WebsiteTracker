@@ -217,23 +217,29 @@ async function endCurrentSession() {
     return;
   }
 
+  // Use a local copy of activeTab to prevent race conditions if activeTab becomes null during await
+  const sessionTab = { ...activeTab };
+  
+  // IMMEDIATELY clear activeTab to prevent concurrent calls from processing the same session
+  activeTab = null;
+
   const now = Date.now();
-  const duration = Math.round((now - activeTab.startTime) / 1000); // seconds
+  const duration = Math.round((now - sessionTab.startTime) / 1000); // seconds
 
   if (duration < 1) {
-    console.log(`[BrowseTracker] Skipping sub-second visit: ${activeTab.domain}`);
+    console.log(`[BrowseTracker] Skipping sub-second visit: ${sessionTab.domain}`);
     return;
   }
 
-  console.log(`[BrowseTracker] ⏹ Ending session: ${activeTab.domain} (${duration}s)`);
+  console.log(`[BrowseTracker] ⏹ Ending session: ${sessionTab.domain} (${duration}s)`);
 
   try {
     // Record the visit
     await BrowseDB.addVisit({
-      url: activeTab.url,
-      domain: activeTab.domain,
-      title: activeTab.title || activeTab.domain,
-      timestamp: activeTab.startTime,
+      url: sessionTab.url,
+      domain: sessionTab.domain,
+      title: sessionTab.title || sessionTab.domain,
+      timestamp: sessionTab.startTime,
       date: getToday(),
       hour: getHour(),
       duration,
@@ -241,20 +247,18 @@ async function endCurrentSession() {
 
     // Record the session
     await BrowseDB.addSession({
-      domain: activeTab.domain,
-      startTime: activeTab.startTime,
+      domain: sessionTab.domain,
+      startTime: sessionTab.startTime,
       endTime: now,
       duration,
       date: getToday(),
     });
 
     // Update daily aggregate
-    await BrowseDB.updateDailyStats(activeTab.domain, duration, getToday());
+    await BrowseDB.updateDailyStats(sessionTab.domain, duration, getToday());
   } catch (err) {
     console.error('[BrowseTracker] Failed to save session:', err);
   }
-
-  activeTab = null;
 }
 
 async function startNewSession(tabId, url, title) {
