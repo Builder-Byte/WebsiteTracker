@@ -39,10 +39,11 @@ function sendMessage(message) {
 }
 
 // ── Render Functions ──
-function renderCurrentSession(session) {
+function renderCurrentSession(session, backgroundSessions = []) {
   const domainEl = document.getElementById('currentDomain');
   const elapsedEl = document.getElementById('currentElapsed');
   const faviconEl = document.getElementById('currentFavicon');
+  const bgContainer = document.getElementById('backgroundSessions');
 
   if (session) {
     domainEl.textContent = session.domain;
@@ -53,6 +54,24 @@ function renderCurrentSession(session) {
     domainEl.textContent = 'No active page';
     elapsedEl.textContent = '—';
     faviconEl.style.display = 'none';
+  }
+
+  // Render background audible sessions
+  if (bgContainer) {
+    if (backgroundSessions.length > 0) {
+      bgContainer.innerHTML = backgroundSessions.map(s => `
+        <div class="bg-session-row">
+          <img class="bg-favicon" src="${faviconURL(s.domain)}" alt="" onerror="this.style.display='none'">
+          <span class="bg-domain">${s.domain}</span>
+          <span class="bg-badge">${s.isAudible ? '🔊' : ''}</span>
+          <span class="bg-time">${formatDuration(s.elapsed)}</span>
+        </div>
+      `).join('');
+      bgContainer.style.display = 'block';
+    } else {
+      bgContainer.innerHTML = '';
+      bgContainer.style.display = 'none';
+    }
   }
 }
 
@@ -120,9 +139,12 @@ function renderHourlyChart(visits) {
 
 // ── Initialize ──
 async function init() {
-  // Get current session
+  // Get current session (active tab + background audible tabs)
   const sessionRes = await sendMessage({ action: 'getActiveSession' });
-  renderCurrentSession(sessionRes.success ? sessionRes.data : null);
+  renderCurrentSession(
+    sessionRes.success ? sessionRes.data : null,
+    sessionRes.backgroundSessions || []
+  );
 
   // Get today's stats
   const statsRes = await sendMessage({ action: 'getTodayStats' });
@@ -140,10 +162,13 @@ async function init() {
     renderHourlyChart([]);
   }
 
-  // Auto-refresh current session timer
+  // Auto-refresh current session timer (includes background sessions)
   setInterval(async () => {
     const res = await sendMessage({ action: 'getActiveSession' });
-    renderCurrentSession(res.success ? res.data : null);
+    renderCurrentSession(
+      res.success ? res.data : null,
+      res.backgroundSessions || []
+    );
   }, 1000);
 }
 

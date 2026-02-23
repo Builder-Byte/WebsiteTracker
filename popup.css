@@ -209,6 +209,55 @@ body {
   border-radius: 50%;
 }
 
+/* ── Background Audible Sessions ── */
+.bg-sessions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bg-session-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+}
+
+.bg-session-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bg-favicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.bg-domain {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bg-badge {
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.bg-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-light);
+  flex-shrink: 0;
+}
+
 /* ── Stats Row ── */
 .stats-row {
   display: grid;
